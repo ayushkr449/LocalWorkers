@@ -3,291 +3,311 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Service Provider Profile: Ramesh Kumar</title>
+    <title>Professional Service Providers</title>
     <style>
-        /* --- Color Palette --- */
-        /* Primary: #2c3e50 (Deep Slate Blue) */
-        /* Accent: #f39c12 (Gold/Orange) */
-        /* Background: #ecf0f1 (Light Gray-Blue) */
-        /* Text: #34495e (Dark Text) */
-
-        /* --- General Styles and Reset --- */
+        /* --- General Reset & Fonts --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5; /* Light subtle gray background */
             margin: 0;
             padding: 0;
-            background-color: #ecf0f1;
-            color: #34495e;
+            color: #333;
             line-height: 1.6;
         }
-
-        .container {
-            max-width: 1100px; /* Increased max-width for desktop */
-            margin: 30px auto;
-            background-color: #ffffff;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            border-radius: 15px;
-            overflow: hidden;
-        }
-
-        /* --- Profile Header (Shared Mobile/Desktop) --- */
-        .profile-header {
-            display: flex;
-            align-items: center;
-            padding: 40px 30px;
-            background-color: #2c3e50;
-            color: white;
-            position: relative;
-            flex-direction: row; /* Defaulting to row for better initial layout */
-        }
-
-        .profile-image {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid #ffffff;
-            margin-right: 30px; /* Space between image and text */
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-            flex-shrink: 0;
-        }
-
-        .profile-header h1 {
-            margin: 0 0 5px 0;
-            font-size: 2.2em;
+        h1 {
+            text-align: center;
+            color: #007bff; /* Primary Blue */
+            margin: 40px 0 30px;
             font-weight: 700;
         }
 
-        .address-text {
-             margin: 0;
-             opacity: 0.8;
-             font-size: 0.95em;
+        /* --- Main Provider Grid --- */
+        .provider-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
 
-        .category-tag {
-            background-color: #f39c12;
-            color: #2c3e50;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 0.85em;
-            position: absolute;
-            top: 20px;
-            right: 30px;
-        }
-
-        /* --- Content Sections (Shared) --- */
-        .content-section {
-            padding: 25px 30px;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        .content-section:last-child {
-            border-bottom: none;
-        }
-
-        .content-section h2 {
-            font-size: 1.4em;
-            color: #2c3e50;
-            border-bottom: 3px solid #f39c12;
-            padding-bottom: 8px;
-            margin-top: 0;
-            margin-bottom: 20px;
-            font-weight: 600;
-        }
-
-        /* --- Contact Details (Shared) --- */
-        .contact-details {
+        /* --- Individual Card Styling --- */
+        .provider-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); /* Soft, deep shadow */
+            padding: 25px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .provider-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
         }
 
-        .contact-details p {
+        /* --- Category Badge (Top Right) --- */
+        .category-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: #ff9800; /* Secondary Orange/Gold */
+            color: white;
+            padding: 5px 15px;
+            border-bottom-left-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        /* --- Image & Info --- */
+        .provider-image {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 4px solid #007bff;
+        }
+        .provider-card h2 {
+            margin: 5px 0 5px;
+            color: #333;
+            font-size: 1.6em;
+            font-weight: 600;
+        }
+        .provider-card p {
             margin: 0;
+            font-size: 0.95em;
+            color: #6c757d; /* Muted gray */
+        }
+        .location {
+            margin-bottom: 15px;
         }
 
-        .contact-details a {
-            color: #2c3e50;
-            font-weight: bold;
-            text-decoration: none;
+        /* --- Rating Styling --- */
+        .rating {
+            font-size: 1.1em;
+            color: #ffc107; /* Bright Star Gold */
+            font-weight: 700;
+            margin: 10px 0 20px;
+            display: flex;
+            align-items: center;
+        }
+        .rating-number {
+            color: #333;
+            margin-left: 8px;
+            font-weight: 600;
+        }
+        .review-count {
+            font-size: 0.85em;
+            color: #6c757d;
+            margin-left: 10px;
+            font-weight: 400;
+        }
+
+        /* --- Button Styling --- */
+        .see-more-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1em;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+        .see-more-btn:hover {
+            background-color: #0056b3;
+        }
+        .see-more-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* --- Detail Modal/Overlay Styling (IMPROVED FOR RESPONSIVENESS) --- */
+        .detail-modal {
+            display: none; 
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100vw; /* Use viewport width */
+            height: 100vh; /* Use viewport height */
+            background-color: rgba(0, 0, 0, 0.6); 
+            overflow-y: auto; /* Allow vertical scroll for content */
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            padding-top: 20px; /* Reduced padding for better use of space */
+            box-sizing: border-box; /* Include padding/border in element's total width/height */
+        }
+        .modal-content {
+            background-color: #ffffff;
+            /* margin adjusted to be more centered/accessible on mobile */
+            margin: 5vh auto 20px auto; 
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%; /* Slight increase for better use of space */
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        .close-btn {
+            color: #333;
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 30px;
+            font-weight: 700;
+            cursor: pointer;
             transition: color 0.2s;
         }
-        .contact-details a:hover {
-            color: #f39c12;
+        .close-btn:hover {
+            color: #007bff;
         }
 
-        /* --- Services List (Shared) --- */
-        .service-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
+        /* --- Modal Detail Sections --- */
+        .modal-header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .modal-header .provider-image {
+            width: 150px;
+            height: 150px;
+        }
+        .modal-header h2 {
+            font-size: 2em;
+            margin-top: 10px;
+        }
+        .modal-header .contact-info {
+            font-size: 1.1em;
+            color: #ff9800;
+            margin-top: 5px;
         }
 
-        .service-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px dashed #cccccc;
+        .detail-section h3 {
+            background-color: #f8f9fa;
+            color: #007bff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 600;
         }
 
-        .service-item:last-child {
+        /* --- Services Table --- */
+        .service-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            /* Added overflow to ensure table doesn't break container */
+            overflow-x: auto; 
+            display: block;
+        }
+        .service-table th, .service-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+            white-space: nowrap; /* Prevent content in table from wrapping oddly */
+        }
+        .service-table th {
+            background-color: #e9f5ff; 
+            color: #007bff;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+        .service-table tr:last-child td {
             border-bottom: none;
         }
-
-        .service-name {
-            font-weight: 500;
-            flex-grow: 1;
+        .service-table td:last-child {
+            font-weight: 600;
+            color: #28a745; 
         }
 
-        .service-price {
-            font-weight: bold;
-            color: #27ae60;
-            background-color: #ecf9f1;
-            padding: 3px 8px;
-            border-radius: 5px;
-            white-space: nowrap; /* Prevent price from wrapping */
-        }
-
-        /* --- Reviews Section (Shared) --- */
-        .review-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .review-item {
-            background-color: #f8f8f8;
-            padding: 18px;
-            border-radius: 10px;
+        /* --- Reviews Styling --- */
+        .review-box {
+            border-left: 4px solid #ff9800;
+            padding: 15px;
             margin-bottom: 15px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-            border-left: 4px solid #f39c12;
+            border-radius: 5px;
+            background-color: #fffaf5; 
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
         }
-
-        .review-header {
+        .review-box p {
+            margin: 0;
+            font-size: 0.95em;
+        }
+        .review-box .user-info {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 8px;
+            align-items: center;
         }
-
-        .review-user {
-            font-weight: 700;
-            color: #34495e;
+        .review-rating {
+            color: #ffc107;
             font-size: 1.1em;
         }
-
         .review-date {
             font-size: 0.75em;
-            color: #95a5a6;
-            margin-left: 15px;
+            color: #999;
+            margin-top: 5px;
+            text-align: right;
         }
 
-        .review-comment {
-            margin-top: 10px;
-            font-style: italic;
-            border-top: 1px dotted #e0e0e0;
-            padding-top: 5px;
-        }
-
-        .rating-stars {
-            color: #f39c12;
-            font-size: 1.2em;
-        }
-
-        /* ------------------------------------------- */
-        /* --- MOBILE/TABLET RESPONSIVENESS (<= 899px) --- */
-        /* ------------------------------------------- */
-
-        @media (max-width: 899px) {
-            .profile-header {
-                flex-direction: column;
-                text-align: center;
-                padding-bottom: 20px;
+        /* --- Media Queries for Responsiveness --- */
+        @media (max-width: 768px) {
+            .provider-list {
+                grid-template-columns: 1fr; 
+                padding: 0 15px;
             }
-
-            .profile-image {
-                margin-right: 0;
-                margin-bottom: 15px;
+            .modal-content {
+                width: 95%; /* Use 95% on smaller screens */
+                margin: 5% auto;
+                padding: 15px; /* Reduced padding on small screens */
             }
-
-            .category-tag {
-                top: 15px;
-                right: 15px;
+            .modal-header .provider-image {
+                width: 100px;
+                height: 100px;
             }
-
-            .contact-details {
-                flex-direction: column;
-            }
-
-             /* Hide the desktop grid on mobile */
-            .content-grid {
-                display: block;
-            }
-            .grid-item {
-                border-radius: 0;
-                box-shadow: none;
-                padding: 0;
-            }
-        }
-
-
-        /* ------------------------------------------- */
-        /* --- DESKTOP IMPROVEMENT (>= 900px) --- */
-        /* ------------------------------------------- */
-
-        @media (min-width: 900px) {
-            /* Desktop Layout Grid */
-            .content-grid {
-                display: grid;
-                grid-template-columns: 2fr 1fr; /* Services (2/3) | Reviews + Contact (1/3) */
-                grid-gap: 0;
-            }
-
-            .grid-item {
-                padding: 0; /* Remove padding from items, use section padding */
-            }
-
-            /* --- Left Column: Services --- */
-            .services-column {
-                border-right: 1px solid #e0e0e0;
-                padding-right: 0; /* Ensure the padding is inside content-section */
-            }
-
-            /* --- Right Column: Reviews & Contact --- */
-            .right-column .content-section:first-child {
-                border-top: 1px solid #e0e0e0; /* Add border after header */
-            }
-            .right-column .content-section:last-child {
-                border-bottom: none;
-            }
-
-            .contact-details {
-                flex-direction: column; /* Stack details vertically on the side */
-                gap: 15px;
-            }
-
-            .review-list {
-                max-height: 400px; /* Constrain review list height */
-                overflow-y: auto; /* Enable scrolling for reviews */
-                padding-right: 10px; /* Space for scrollbar */
+            /* Table responsiveness fix for small screens */
+            .service-table {
+                font-size: 0.9em;
             }
         }
     </style>
 </head>
 <body>
 
-    <div class="container" id="profileContainer">
+    <h1>🛠️ Service Professionals Directory</h1>
+
+    <div class="provider-list" id="providerList">
         </div>
 
+    <div id="detailModal" class="detail-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modalDetails">
+                </div>
+        </div>
+    </div>
+
     <script>
-        const data = {
-            "Category": "Plumber",
-            "Name": "Ramesh Kumar",
-            "PhoneNumber": "+91-9876543210",
-            "Image": "https://i.ibb.co/ycN9HRgp/images-27.jpg",
-            "Address": "Maintaind",
-            "Services": [
+        const providers = [
+            // JSON Data yahan paste karein
+            {
+                "Category": "Plumber",
+                "Name": "Ramesh Kumar",
+                "PhoneNumber": "+91-9876543210",
+                "Image": "https://i.ibb.co/ycN9HRgp/images-27.jpg",
+                "Address": "Maintaind",
+                "Services": [
                 {
                     "service": "Leak repair (tap/pipe)",
                     "price": "₹300"
@@ -300,8 +320,8 @@
                     "service": "Clog cleaning (drain)",
                     "price": "₹500"
                 }
-            ],
-            "Reviews": [
+                ],
+                "Reviews": [
                 {
                     "user": "Seema",
                     "rating": 5,
@@ -314,102 +334,887 @@
                     "comment": "Thoda mehnga laga par quality theek thi.",
                     "date": "2025-10-20"
                 }
+                ]
+            },
+            {
+                "Category": "Plumber",
+                "Name": "Suresh Yadav",
+                "PhoneNumber": "+91-9123456780",
+                "Image": "https://i.ibb.co/gMYX4x4W/images-28.jpg",
+                "Address": "Barmasia",
+                "Services": [
+                {
+                    "service": "Wiring repair/short circuit fix",
+                    "price": "₹400"
+                },
+                {
+                    "service": "Fan/Light installation",
+                    "price": "₹250"
+                },
+                {
+                    "service": "Switch/Socket replacement",
+                    "price": "₹150"
+                }
+                ],
+                "Reviews": [
+                {
+                    "user": "Anita",
+                    "rating": 5,
+                    "comment": "Kaam safe aur neat, recommendation.",
+                    "date": "2025-11-01"
+                },
+                {
+                    "user": "Manoj",
+                    "rating": 4,
+                    "comment": "Jaldi fix kar diya. Responsive.",
+                    "date": "2025-09-12"
+                }
+                ]
+            },
+            {
+                "Category": "Plumber",
+                "Name": "Anil Sharma",
+                "PhoneNumber": "+91-9988776655",
+                "Image": "https://i.ibb.co/Jw5bP3xc/images-29.jpg",
+                "Address": "Maintaind",
+                "Services": [
+                {
+                    "service": "Home electrical inspection",
+                    "price": "₹600"
+                },
+                {
+                    "service": "Meter fault diagnosis",
+                    "price": "₹350"
+                },
+                {
+                    "service": "LED/Tube light fitting",
+                    "price": "₹200"
+                }
+                ],
+                "Reviews": [
+                {
+                    "user": "Priya",
+                    "rating": 5,
+                    "comment": "Inspection detailed tha, sab bataya.",
+                    "date": "2025-10-28"
+                },
+                {
+                    "user": "Sunil",
+                    "rating": 3,
+                    "comment": "Thoda late aaye par kaam sahi hua.",
+                    "date": "2025-08-05"
+                }
+                ]
+            },
+            {
+                "Category": "Plumber",
+                "Name": "Binod mahto",
+                "PhoneNumber": "+91-657890651",
+                "Image": "https://i.ibb.co/qYjcpwjG/images-30.jpg",
+                "Address": "Barmasia",
+                "Services": [
+                {
+                    "service": "Appliance repair (65W-2000W)",
+                    "price": "₹500"
+                },
+                {
+                    "service": "Earthing check & fix",
+                    "price": "₹450"
+                }
+                ],
+                "Reviews": [
+                {
+                    "user": "Geeta",
+                    "rating": 4,
+                    "comment": "Appliance theek kar diya, price fair.",
+                    "date": "2025-07-19"
+                },
+                {
+                    "user": "Vikram",
+                    "rating": 4,
+                    "comment": "Professional behaviour, recommended.",
+                    "date": "2025-06-30"
+                }
+                ]
+            },
+            {
+                "Category": "Plumber",
+                "Name": "Saroj sinha",
+                "PhoneNumber": "+91-6887890651",
+                "Image": "https://i.ibb.co/gL8kQwpR/images-31.jpg",
+                "Address": "Maintaind",
+                "Services": [
+                {
+                    "service": "Water heater installation",
+                    "price": "₹1500"
+                },
+                {
+                    "service": "Pipe replacement (per meter)",
+                    "price": "₹200"
+                },
+                {
+                    "service": "General maintenance package (visit)",
+                    "price": "₹350"
+                }
+                ],
+                "Reviews": [
+                {
+                    "user": "Kavita",
+                    "rating": 5,
+                    "comment": "Boht acha service, polite aur helpful.",
+                    "date": "2025-11-03"
+                },
+                {
+                    "user": "Ajay",
+                    "rating": 4,
+                    "comment": "Maintenance package value for money.",
+                    "date": "2025-09-02"
+                }
                 , 
-                
                                 {
+                    "user": "Ajay",
+                    "rating": 4,
+                    "comment": "Maintenance package value for money.",
+                    "date": "2025-09-02"
+                }
+                ]
+            }
+        ];
+
+        // Function to render star icons
+        function renderStars(rating) {
+            const fullStar = '★';
+            const emptyStar = '☆';
+            const roundedRating = Math.round(rating);
+            return fullStar.repeat(roundedRating) + emptyStar.repeat(5 - roundedRating);
+        }
+
+        // Function to calculate average rating
+        function getAverageRating(reviews) {
+            if (!reviews || reviews.length === 0) return 0;
+            const total = reviews.reduce((sum, review) => sum + review.rating, 0);
+            return (total / reviews.length).toFixed(1);
+        }
+
+        // Function to render the main list view
+        function renderProviderList() {
+            const listContainer = document.getElementById('providerList');
+            listContainer.innerHTML = ''; 
+
+            providers.forEach((provider, index) => {
+                const avgRating = getAverageRating(provider.Reviews);
+                
+                const cardHTML = `
+                    <div class="provider-card">
+                        <span class="category-badge">${provider.Category}</span>
+                        <img src="${provider.Image}" alt="${provider.Name}" class="provider-image">
+                        <h2>${provider.Name}</h2>
+                        <p class="location">📍 ${provider.Address}</p>
+                        <div class="rating">
+                            <span style="color: #ffc107; font-size: 1.5em;">${renderStars(avgRating)}</span>
+                            <span class="rating-number">${avgRating}</span>
+                            <span class="review-count">(${provider.Reviews.length} Reviews)</span>
+                        </div>
+                        <button class="see-more-btn" onclick="showDetails(${index})">View Details</button>
+                    </div>
+                `;
+                listContainer.innerHTML += cardHTML;
+            });
+        }
+
+        // Function to render details in the modal
+        function showDetails(index) {
+            const provider = providers[index];
+            const modalDetails = document.getElementById('modalDetails');
+            const avgRating = getAverageRating(provider.Reviews);
+
+            // Services Table HTML
+            const servicesTable = `
+                <div style="overflow-x: auto;">
+                    <table class="service-table">
+                        <thead>
+                            <tr>
+                                <th>Service Description</th>
+                                <th>Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${provider.Services.map(s => `
+                                <tr>
+                                    <td>${s.service}</td>
+                                    <td>${s.price}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            // Reviews List HTML
+            const reviewsList = provider.Reviews.map(r => `
+                <div class="review-box">
+                    <div class="user-info">
+                        <span>👤 ${r.user}</span>
+                        <span class="review-rating">${renderStars(r.rating)} (${r.rating})</span>
+                    </div>
+                    <p>💬 ${r.comment}</p>
+                    <p class="review-date">${r.date}</p>
+                </div>
+            `).join('');
+
+            // Complete Modal Content HTML
+            modalDetails.innerHTML = `
+                <div class="modal-header">
+                    <img src="${provider.Image}" alt="${provider.Name}" class="provider-image">
+                    <h2>${provider.Name}</h2>
+                    <p class="contact-info">📞 ${provider.PhoneNumber}</p>
+                    <p style="font-size: 1em;">📍 **${provider.Address}** | Category: **${provider.Category}**</p>
+                    <div class="rating" style="justify-content: center; font-size: 1.3em;">
+                        <span style="color: #ffc107; font-size: 1.8em;">${renderStars(avgRating)}</span>
+                        <span class="rating-number">${avgRating}</span>
+                        <span class="review-count">(${provider.Reviews.length} Reviews)</span>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>✅ Price List & Services</h3>
+                    ${servicesTable}
+                </div>
+
+                <div class="detail-section">
+                    <h3>💬 Customer Feedback</h3>
+                    ${reviewsList.length > 0 ? reviewsList : '<p style="text-align: center;">No detailed feedback available yet.</p>'}
+                </div>
+            `;
+
+            document.getElementById('detailModal').style.display = 'block';
+        }
+
+        // Function to close the modal
+        function closeModal() {
+            document.getElementById('detailModal').style.display = 'none';
+        }
+
+        // Close modal when user clicks anywhere outside of the modal
+        window.onclick = function(event) {
+            const modal = document.getElementById('detailModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Initialize the view on page load
+        document.addEventListener('DOMContentLoaded', renderProviderList);
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Service Providers</title>
+    <style>
+        /* --- General Reset & Fonts --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5; /* Light subtle gray background */
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+        }
+        h1 {
+            text-align: center;
+            color: #007bff; /* Primary Blue */
+            margin: 40px 0 30px;
+            font-weight: 700;
+        }
+
+        /* --- Main Provider Grid --- */
+        .provider-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Individual Card Styling --- */
+        .provider-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); /* Soft, deep shadow */
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .provider-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- Category Badge (Top Right) --- */
+        .category-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: #ff9800; /* Secondary Orange/Gold */
+            color: white;
+            padding: 5px 15px;
+            border-bottom-left-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        /* --- Image & Info --- */
+        .provider-image {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 4px solid #007bff;
+        }
+        .provider-card h2 {
+            margin: 5px 0 5px;
+            color: #333;
+            font-size: 1.6em;
+            font-weight: 600;
+        }
+        .provider-card p {
+            margin: 0;
+            font-size: 0.95em;
+            color: #6c757d; /* Muted gray */
+        }
+        .location {
+            margin-bottom: 15px;
+        }
+
+        /* --- Rating Styling --- */
+        .rating {
+            font-size: 1.1em;
+            color: #ffc107; /* Bright Star Gold */
+            font-weight: 700;
+            margin: 10px 0 20px;
+            display: flex;
+            align-items: center;
+        }
+        .rating-number {
+            color: #333;
+            margin-left: 8px;
+            font-weight: 600;
+        }
+        .review-count {
+            font-size: 0.85em;
+            color: #6c757d;
+            margin-left: 10px;
+            font-weight: 400;
+        }
+
+        /* --- Button Styling --- */
+        .see-more-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1em;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+        .see-more-btn:hover {
+            background-color: #0056b3;
+        }
+        .see-more-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* --- Detail Modal/Overlay Styling (IMPROVED FOR RESPONSIVENESS) --- */
+        .detail-modal {
+            display: none; 
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100vw; /* Use viewport width */
+            height: 100vh; /* Use viewport height */
+            background-color: rgba(0, 0, 0, 0.6); 
+            overflow-y: auto; /* Allow vertical scroll for content */
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            padding-top: 20px; /* Reduced padding for better use of space */
+            box-sizing: border-box; /* Include padding/border in element's total width/height */
+        }
+        .modal-content {
+            background-color: #ffffff;
+            /* margin adjusted to be more centered/accessible on mobile */
+            margin: 5vh auto 20px auto; 
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%; /* Slight increase for better use of space */
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        .close-btn {
+            color: #333;
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .close-btn:hover {
+            color: #007bff;
+        }
+
+        /* --- Modal Detail Sections --- */
+        .modal-header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .modal-header .provider-image {
+            width: 150px;
+            height: 150px;
+        }
+        .modal-header h2 {
+            font-size: 2em;
+            margin-top: 10px;
+        }
+        .modal-header .contact-info {
+            font-size: 1.1em;
+            color: #ff9800;
+            margin-top: 5px;
+        }
+
+        .detail-section h3 {
+            background-color: #f8f9fa;
+            color: #007bff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        /* --- Services Table --- */
+        .service-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            /* Added overflow to ensure table doesn't break container */
+            overflow-x: auto; 
+            display: block;
+        }
+        .service-table th, .service-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+            white-space: nowrap; /* Prevent content in table from wrapping oddly */
+        }
+        .service-table th {
+            background-color: #e9f5ff; 
+            color: #007bff;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+        .service-table tr:last-child td {
+            border-bottom: none;
+        }
+        .service-table td:last-child {
+            font-weight: 600;
+            color: #28a745; 
+        }
+
+        /* --- Reviews Styling --- */
+        .review-box {
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            background-color: #fffaf5; 
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        .review-box p {
+            margin: 0;
+            font-size: 0.95em;
+        }
+        .review-box .user-info {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .review-rating {
+            color: #ffc107;
+            font-size: 1.1em;
+        }
+        .review-date {
+            font-size: 0.75em;
+            color: #999;
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        /* --- Media Queries for Responsiveness --- */
+        @media (max-width: 768px) {
+            .provider-list {
+                grid-template-columns: 1fr; 
+                padding: 0 15px;
+            }
+            .modal-content {
+                width: 95%; /* Use 95% on smaller screens */
+                margin: 5% auto;
+                padding: 15px; /* Reduced padding on small screens */
+            }
+            .modal-header .provider-image {
+                width: 100px;
+                height: 100px;
+            }
+            /* Table responsiveness fix for small screens */
+            .service-table {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🛠️ Service Professionals Directory</h1>
+
+    <div class="provider-list" id="providerList">
+        </div>
+
+    <div id="detailModal" class="detail-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modalDetails">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        const providers = [
+            // JSON Data yahan paste karein
+            {
+                "Category": "Plumber",
+                "Name": "Ramesh Kumar",
+                "PhoneNumber": "+91-9876543210",
+                "Image": "https://i.ibb.co/ycN9HRgp/images-27.jpg",
+                "Address": "Maintaind",
+                "Services": [
+                {
+                    "service": "Leak repair (tap/pipe)",
+                    "price": "₹300"
+                },
+                {
+                    "service": "Bathroom fitting (toilet/seat)",
+                    "price": "₹1200"
+                },
+                {
+                    "service": "Clog cleaning (drain)",
+                    "price": "₹500"
+                }
+                ],
+                "Reviews": [
+                {
+                    "user": "Seema",
+                    "rating": 5,
+                    "comment": "Time par aaya aur kaam achha kiya.",
+                    "date": "2025-11-05"
+                },
+                {
                     "user": "Ravi",
                     "rating": 4,
                     "comment": "Thoda mehnga laga par quality theek thi.",
                     "date": "2025-10-20"
                 }
-            ]
-        };
-
-        const profileContainer = document.getElementById('profileContainer');
-
-        // Function to generate star rating HTML
-        function getStarRating(rating) {
-            let stars = '';
-            for (let i = 0; i < 5; i++) {
-                stars += (i < rating) ? '★' : '☆';
+                ]
+            },
+            {
+                "Category": "Plumber",
+                "Name": "Suresh Yadav",
+                "PhoneNumber": "+91-9123456780",
+                "Image": "https://i.ibb.co/gMYX4x4W/images-28.jpg",
+                "Address": "Barmasia",
+                "Services": [
+                {
+                    "service": "Wiring repair/short circuit fix",
+                    "price": "₹400"
+                },
+                {
+                    "service": "Fan/Light installation",
+                    "price": "₹250"
+                },
+                {
+                    "service": "Switch/Socket replacement",
+                    "price": "₹150"
+                }
+                ],
+                "Reviews": [
+                {
+                    "user": "Anita",
+                    "rating": 5,
+                    "comment": "Kaam safe aur neat, recommendation.",
+                    "date": "2025-11-01"
+                },
+                {
+                    "user": "Manoj",
+                    "rating": 4,
+                    "comment": "Jaldi fix kar diya. Responsive.",
+                    "date": "2025-09-12"
+                }
+                ]
+            },
+            {
+                "Category": "Plumber",
+                "Name": "Anil Sharma",
+                "PhoneNumber": "+91-9988776655",
+                "Image": "https://i.ibb.co/Jw5bP3xc/images-29.jpg",
+                "Address": "Maintaind",
+                "Services": [
+                {
+                    "service": "Home electrical inspection",
+                    "price": "₹600"
+                },
+                {
+                    "service": "Meter fault diagnosis",
+                    "price": "₹350"
+                },
+                {
+                    "service": "LED/Tube light fitting",
+                    "price": "₹200"
+                }
+                ],
+                "Reviews": [
+                {
+                    "user": "Priya",
+                    "rating": 5,
+                    "comment": "Inspection detailed tha, sab bataya.",
+                    "date": "2025-10-28"
+                },
+                {
+                    "user": "Sunil",
+                    "rating": 3,
+                    "comment": "Thoda late aaye par kaam sahi hua.",
+                    "date": "2025-08-05"
+                }
+                ]
+            },
+            {
+                "Category": "Plumber",
+                "Name": "Binod mahto",
+                "PhoneNumber": "+91-657890651",
+                "Image": "https://i.ibb.co/qYjcpwjG/images-30.jpg",
+                "Address": "Barmasia",
+                "Services": [
+                {
+                    "service": "Appliance repair (65W-2000W)",
+                    "price": "₹500"
+                },
+                {
+                    "service": "Earthing check & fix",
+                    "price": "₹450"
+                }
+                ],
+                "Reviews": [
+                {
+                    "user": "Geeta",
+                    "rating": 4,
+                    "comment": "Appliance theek kar diya, price fair.",
+                    "date": "2025-07-19"
+                },
+                {
+                    "user": "Vikram",
+                    "rating": 4,
+                    "comment": "Professional behaviour, recommended.",
+                    "date": "2025-06-30"
+                }
+                ]
+            },
+            {
+                "Category": "Plumber",
+                "Name": "Saroj sinha",
+                "PhoneNumber": "+91-6887890651",
+                "Image": "https://i.ibb.co/gL8kQwpR/images-31.jpg",
+                "Address": "Maintaind",
+                "Services": [
+                {
+                    "service": "Water heater installation",
+                    "price": "₹1500"
+                },
+                {
+                    "service": "Pipe replacement (per meter)",
+                    "price": "₹200"
+                },
+                {
+                    "service": "General maintenance package (visit)",
+                    "price": "₹350"
+                }
+                ],
+                "Reviews": [
+                {
+                    "user": "Kavita",
+                    "rating": 5,
+                    "comment": "Boht acha service, polite aur helpful.",
+                    "date": "2025-11-03"
+                },
+                {
+                    "user": "Ajay",
+                    "rating": 4,
+                    "comment": "Maintenance package value for money.",
+                    "date": "2025-09-02"
+                }
+                , 
+                                {
+                    "user": "Ajay",
+                    "rating": 4,
+                    "comment": "Maintenance package value for money.",
+                    "date": "2025-09-02"
+                }
+                ]
             }
-            return `<span class="rating-stars">${stars}</span>`;
+        ];
+
+        // Function to render star icons
+        function renderStars(rating) {
+            const fullStar = '★';
+            const emptyStar = '☆';
+            const roundedRating = Math.round(rating);
+            return fullStar.repeat(roundedRating) + emptyStar.repeat(5 - roundedRating);
         }
 
-        // --- Profile Header ---
-        const headerHTML = `
-            <header class="profile-header">
-                <img src="${data.Image}" alt="Profile image of ${data.Name}" class="profile-image">
-                <div class="header-info">
-                    <h1>${data.Name}</h1>
-                    <p class="address-text">Serving in: ${data.Address}</p>
+        // Function to calculate average rating
+        function getAverageRating(reviews) {
+            if (!reviews || reviews.length === 0) return 0;
+            const total = reviews.reduce((sum, review) => sum + review.rating, 0);
+            return (total / reviews.length).toFixed(1);
+        }
+
+        // Function to render the main list view
+        function renderProviderList() {
+            const listContainer = document.getElementById('providerList');
+            listContainer.innerHTML = ''; 
+
+            providers.forEach((provider, index) => {
+                const avgRating = getAverageRating(provider.Reviews);
+                
+                const cardHTML = `
+                    <div class="provider-card">
+                        <span class="category-badge">${provider.Category}</span>
+                        <img src="${provider.Image}" alt="${provider.Name}" class="provider-image">
+                        <h2>${provider.Name}</h2>
+                        <p class="location">📍 ${provider.Address}</p>
+                        <div class="rating">
+                            <span style="color: #ffc107; font-size: 1.5em;">${renderStars(avgRating)}</span>
+                            <span class="rating-number">${avgRating}</span>
+                            <span class="review-count">(${provider.Reviews.length} Reviews)</span>
+                        </div>
+                        <button class="see-more-btn" onclick="showDetails(${index})">View Details</button>
+                    </div>
+                `;
+                listContainer.innerHTML += cardHTML;
+            });
+        }
+
+        // Function to render details in the modal
+        function showDetails(index) {
+            const provider = providers[index];
+            const modalDetails = document.getElementById('modalDetails');
+            const avgRating = getAverageRating(provider.Reviews);
+
+            // Services Table HTML
+            const servicesTable = `
+                <div style="overflow-x: auto;">
+                    <table class="service-table">
+                        <thead>
+                            <tr>
+                                <th>Service Description</th>
+                                <th>Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${provider.Services.map(s => `
+                                <tr>
+                                    <td>${s.service}</td>
+                                    <td>${s.price}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
                 </div>
-                <span class="category-tag">${data.Category}</span>
-            </header>
-        `;
+            `;
 
-        // --- Contact/Address Section ---
-        const contactHTML = `
-            <div class="content-section contact-details">
-                <h2>📞 Contact Info</h2>
-                <p><strong>Phone:</strong> <a href="tel:${data.PhoneNumber}">${data.PhoneNumber}</a></p>
-                <p><strong>Address:</strong> ${data.Address}</p>
-            </div>
-        `;
-
-        // --- Services Section ---
-        let servicesListHTML = data.Services.map(serviceItem => `
-            <li class="service-item">
-                <span class="service-name">${serviceItem.service}</span>
-                <span class="service-price">${serviceItem.price}</span>
-            </li>
-        `).join('');
-
-        const servicesHTML = `
-            <div class="content-section">
-                <h2>🛠️ Services & Price List</h2>
-                <ul class="service-list">
-                    ${servicesListHTML}
-                </ul>
-            </div>
-        `;
-
-        // --- Reviews Section ---
-        let reviewsListHTML = data.Reviews.map(review => `
-            <li class="review-item">
-                <div class="review-header">
-                    <span class="review-user">${review.user}</span>
-                    <span class="review-date">Reviewed on ${review.date}</span>
+            // Reviews List HTML
+            const reviewsList = provider.Reviews.map(r => `
+                <div class="review-box">
+                    <div class="user-info">
+                        <span>👤 ${r.user}</span>
+                        <span class="review-rating">${renderStars(r.rating)} (${r.rating})</span>
+                    </div>
+                    <p>💬 ${r.comment}</p>
+                    <p class="review-date">${r.date}</p>
                 </div>
-                <div>${getStarRating(review.rating)}</div>
-                <p class="review-comment">${review.comment}</p>
-            </li>
-        `).join('');
+            `).join('');
 
-        const reviewsHTML = `
-            <div class="content-section">
-                <h2>⭐ Customer Reviews</h2>
-                <ul class="review-list">
-                    ${reviewsListHTML}
-                </ul>
-            </div>
-        `;
-
-        // --- Desktop Grid Structure ---
-        const contentGridHTML = `
-            <div class="content-grid">
-                <div class="grid-item services-column">
-                    ${servicesHTML}
+            // Complete Modal Content HTML
+            modalDetails.innerHTML = `
+                <div class="modal-header">
+                    <img src="${provider.Image}" alt="${provider.Name}" class="provider-image">
+                    <h2>${provider.Name}</h2>
+                    <p class="contact-info">📞 ${provider.PhoneNumber}</p>
+                    <p style="font-size: 1em;">📍 **${provider.Address}** | Category: **${provider.Category}**</p>
+                    <div class="rating" style="justify-content: center; font-size: 1.3em;">
+                        <span style="color: #ffc107; font-size: 1.8em;">${renderStars(avgRating)}</span>
+                        <span class="rating-number">${avgRating}</span>
+                        <span class="review-count">(${provider.Reviews.length} Reviews)</span>
+                    </div>
                 </div>
-                <div class="grid-item right-column">
-                    ${contactHTML}
-                    ${reviewsHTML}
-                </div>
-            </div>
-        `;
 
-        // Combine all sections and render to the DOM
-        profileContainer.innerHTML = headerHTML + contentGridHTML;
+                <div class="detail-section">
+                    <h3>✅ Price List & Services</h3>
+                    ${servicesTable}
+                </div>
+
+                <div class="detail-section">
+                    <h3>💬 Customer Feedback</h3>
+                    ${reviewsList.length > 0 ? reviewsList : '<p style="text-align: center;">No detailed feedback available yet.</p>'}
+                </div>
+            `;
+
+            document.getElementById('detailModal').style.display = 'block';
+        }
+
+        // Function to close the modal
+        function closeModal() {
+            document.getElementById('detailModal').style.display = 'none';
+        }
+
+        // Close modal when user clicks anywhere outside of the modal
+        window.onclick = function(event) {
+            const modal = document.getElementById('detailModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Initialize the view on page load
+        document.addEventListener('DOMContentLoaded', renderProviderList);
     </script>
 </body>
 </html>
